@@ -1,0 +1,7 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PowerfulNumbersDensity.asymptotic_erdos_szekeres"
+  ]
+}
