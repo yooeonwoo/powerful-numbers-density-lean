@@ -3,5 +3,11 @@
   "solution_module": "Solution",
   "theorem_names": [
     "PowerfulNumbersDensity.asymptotic_erdos_szekeres"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
   ]
 }
