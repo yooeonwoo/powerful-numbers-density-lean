@@ -1,111 +1,92 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Erdos-Szekeres (1935) Asymptotic Formula for Powerful Numbers in Lean 4"
-  description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization of the Erdos-Szekeres (1935)
-    asymptotic formula Q(x) = (zeta(3/2) / zeta(3)) * x^(1/2) + O(x^(1/3)) for the counting
-    function of powerful (squarefull) positive integers up to x. Matches
-    PowerfulNumbersDensity.asymptotic_erdos_szekeres from google-deepmind/formal-conjectures
-    verbatim.
+  name: Erdos-Szekeres (1935) Asymptotic Formula for Powerful Numbers in Lean 4
+  description: A complete, sorry-free Lean 4 / Mathlib formalization of the Erdos-Szekeres (1935) asymptotic
+    formula Q(x) = (zeta(3/2) / zeta(3)) * x^(1/2) + O(x^(1/3)) for the counting function of powerful
+    (squarefull) positive integers up to x. Matches PowerfulNumbersDensity.asymptotic_erdos_szekeres from
+    google-deepmind/formal-conjectures verbatim.
   authors:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-  license: "Apache-2.0"
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-
+  - Eonwoo Yoo (yooeonwoo)
 classification:
-  arxiv: ["math.NT"]
-  msc2020: ["11N37", "11A25"]
-
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+  - 11A25
 sources:
-  - title: "Uber die Anzahl der Abelschen Gruppen gegebener Ordnung und uber ein verwandtes zahlentheoretisches Problem"
-    authors:
-      - "Paul Erdos"
-      - "George Szekeres"
-    id: "https://acta.bibl.u-szeged.hu/13448/"
-    type: "paper"
-    location: "https://acta.bibl.u-szeged.hu/13448/"
-    relationship: "formalizes"
-    note: >-
-      Acta Sci. Math. (Szeged) 7 (1935), 95-102. Proves Q(x) = (zeta(3/2) / zeta(3)) * x^(1/2)
-      + O(x^(1/3)) for the number Q(x) of powerful integers in [1, x]. This Lean 4 formalization
-      establishes the unique representation n = a^2 * b^3 with squarefree b, proves
-      zeta(3/2) / zeta(3) = sum_{b squarefree} b^(-3/2) directly via the factorization bijection
-      N+ x {b squarefree} <-> N+ and tsum_mul_tsum, and bounds the truncation tail and floor errors
-      by 4 * x^(1/3) for all x >= 1 via an elementary telescoping estimate.
-    license: "unknown"
-    author_endorsement: "not-contacted"
-
+- title: Uber die Anzahl der Abelschen Gruppen gegebener Ordnung und uber ein verwandtes zahlentheoretisches
+    Problem
+  authors:
+  - Paul Erdos
+  - George Szekeres
+  id: https://acta.bibl.u-szeged.hu/13448/
+  type: paper
+  location: https://acta.bibl.u-szeged.hu/13448/
+  relationship: formalizes
+  note: Acta Sci. Math. (Szeged) 7 (1935), 95-102. Proves Q(x) = (zeta(3/2) / zeta(3)) * x^(1/2) + O(x^(1/3))
+    for the number Q(x) of powerful integers in [1, x]. This Lean 4 formalization establishes the unique
+    representation n = a^2 * b^3 with squarefree b, proves zeta(3/2) / zeta(3) = sum_{b squarefree} b^(-3/2)
+    directly via the factorization bijection N+ x {b squarefree} <-> N+ and tsum_mul_tsum, and bounds
+    the truncation tail and floor errors by 4 * x^(1/3) for all x >= 1 via an elementary telescoping estimate.
+  license: unknown
+  author_endorsement: not-contacted
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean"
-    relationship: "builds-on"
-    note: >-
-      The theorem declaration PowerfulNumbersDensity.asymptotic_erdos_szekeres, abbreviations Q
-      and A, and inlined Nat.Full / Nat.Powerful definitions from
-      FormalConjecturesForMathlib/Data/Nat/Full.lean match google-deepmind/formal-conjectures
-      commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean
+  relationship: builds-on
+  note: The theorem declaration PowerfulNumbersDensity.asymptotic_erdos_szekeres, abbreviations Q and
+    A, and inlined Nat.Full / Nat.Powerful definitions from FormalConjecturesForMathlib/Data/Nat/Full.lean
+    match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
 status:
-  scope: >-
-    Proves PowerfulNumbersDensity.asymptotic_erdos_szekeres unconditionally without sorry,
-    native_decide, or custom axioms.
+  scope: Proves PowerfulNumbersDensity.asymptotic_erdos_szekeres unconditionally without sorry, native_decide,
+    or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gemini-4-neon"]
-      framework: "AI-assisted Lean 4 formalization"
-      tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized
-        the 471-line proof from scratch; coordination, originality audit, Lean 4.35.0-rc2
-        packaging, and independent verification by Eonwoo Yoo with Gemini 4 Neon.
-      cost:
-        wall_time: "completed on 2026-11-29"
-        spend_usd: "subscription-based"
-        hardware: "Apple Silicon Mac and GitHub Actions"
-      prompting_notes: >-
-        Human maintainer supplied the upstream Formal Conjectures statement and the
-        square-cube factorization plus telescoping tail outline, enforced strict originality and
-        standard-axiom constraints, and ran independent kernel and comparator verification.
-  spend_usd: "subscription-based"
-  notes: >-
-    Developed with AI assistance under human direction and verified mechanically by Lean 4,
-    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
-
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: AI-assisted Lean 4 formalization
+    tool_setup: 'Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+      471-line proof from scratch; coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent
+      verification by Eonwoo Yoo with Gemini 4 Neon.'
+    cost:
+      wall_time: completed on 2026-11-29
+      spend_usd: subscription-based
+      hardware: Apple Silicon Mac and GitHub Actions
+    prompting_notes: Human maintainer supplied the upstream Formal Conjectures statement and the square-cube
+      factorization plus telescoping tail outline, enforced strict originality and standard-axiom constraints,
+      and ran independent kernel and comparator verification.
+  spend_usd: subscription-based
+  notes: Developed with AI assistance under human direction and verified mechanically by Lean 4, leanchecker,
+    and Palomar Comparator (Lean, NanoDa, and con-ron).
 fidelity:
-  divergences: >-
-    The theorem declaration and supporting definitions match google-deepmind/formal-conjectures
-    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace and type. No hypotheses
-    were added, strengthened, or weakened.
-
+  divergences: The theorem declaration and supporting definitions match google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace and type. No hypotheses were
+    added, strengthened, or weakened.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
-  notes: >-
-    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
-    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
-
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel checks,
+    leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent
+    human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "PowerfulNumbersDensity"
+  namespace: PowerfulNumbersDensity
   statements:
-    - source: "Erdos-Szekeres (1935) / FormalConjectures Wikipedia/PowerfulNumbersDensity.lean"
-      lean: "PowerfulNumbersDensity.asymptotic_erdos_szekeres"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name of
-        PowerfulNumbersDensity.asymptotic_erdos_szekeres; proved using only
-        [propext, Classical.choice, Quot.sound].
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  - source: Erdos-Szekeres (1935) / FormalConjectures Wikipedia/PowerfulNumbersDensity.lean
+    lean: PowerfulNumbersDensity.asymptotic_erdos_szekeres
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name of PowerfulNumbersDensity.asymptotic_erdos_szekeres;
+      proved using only [propext, Classical.choice, Quot.sound].
+acknowledgements: Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
   from Google DeepMind's Formal Conjectures repository (Apache-2.0).
